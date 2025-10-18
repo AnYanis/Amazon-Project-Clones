@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature</title>
+    <link rel="stylesheet" href="navicss.css">
+</head>
+<body>
+    <!-- CSS Styling for the temperature converter -->
+    <style>
+        /* Main container styling */
+        .converter {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Form elements styling */
+        input, select, button {
+            display: block;
+            margin: 10px 0;
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        
+        /* Button styling */
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px;
+            border-radius: 4px;
+            /* Adding transition for smooth hover effects */
+            transition: all 0.3s ease;
+        }
+        
+        /* Result display styling */
+        #result {
+            margin-top: 10px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        /* Error message styling */
+        .error {
+            color: red;
+        }
+
+        /* Button hover effects */
+        button:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Shadow effect on hover */
+        }
+        
+        /* Button active state (when clicked) */
+        button:active {
+            transform: translateY(0); /* Return to original position */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Smaller shadow when clicked */
+        }
+    </style>
+
+    <!-- Temperature converter container -->
+    <div class="converter">
+        <h2>Temperature Converter</h2>
+        <input type="text" id="temperature" placeholder="Enter temperature">
+        <select id="conversionType">
+            <option value="cToF">Celsius to Fahrenheit</option>
+            <option value="fToC">Fahrenheit to Celsius</option>
+        </select>
+        <button id="convertBtn">Convert</button>
+        <p id="result"></p>
+    </div>
+
+    <!-- JavaScript for temperature conversion -->
+    <script>
+        /**
+         * Converts temperature between Celsius and Fahrenheit
+         * Validates input and displays the result
+         */
+        function convertTemperature() {
+            // Get user input and selected conversion type
+            const tempInput = document.getElementById('temperature').value;
+            const conversionType = document.getElementById('conversionType').value;
+            const resultElement = document.getElementById('result');
+
+            // Validate input - check if it's a number
+            if (isNaN(tempInput) || tempInput.trim() === '') {
+                resultElement.className = 'error';
+                resultElement.textContent = 'Error: Please enter a valid number!';
+                return;
+            }
+
+            // Parse input to float for calculation
+            const temperature = parseFloat(tempInput);
+            let convertedTemp;
+
+            // Perform conversion based on selected type
+            if (conversionType === 'cToF') {
+                // Formula: (°C × 9/5) + 32 = °F
+                convertedTemp = (temperature * 9/5) + 32;
+                resultElement.className = '';
+                resultElement.textContent = `${temperature}°C is ${convertedTemp.toFixed(2)}°F`;
+            } else {
+                // Formula: (°F − 32) × 5/9 = °C
+                convertedTemp = (temperature - 32) * 5/9;
+                resultElement.className = '';
+                resultElement.textContent = `${temperature}°F is ${convertedTemp.toFixed(2)}°C`;
+            }
+        }
+
+        // Add event listener to the convert button
+        document.getElementById('convertBtn').addEventListener('click', convertTemperature);
+        
+        // Add event listener for Enter key press in the input field
+        document.getElementById('temperature').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                convertTemperature();
+            }
+        });
+    </script>
+</body>
+</html>

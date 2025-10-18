@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    /* General page styling */
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    /* Header styling */
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* Task input area styling */
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      flex-grow: 1;
+      padding: 8px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    #addTaskBtn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Task list styling */
+    #taskList {
+      list-style: none;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-item input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    /* Styling for completed tasks */
+    .task-item.completed span {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    /* Task action buttons styling */
+    .task-item button {
+      margin-left: 10px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background-color: #ff4444;
+      color: white;
+    }
+
+    .remove-btn {
+      background-color: #ff4444;
+      color: white;
+    }
+
+    /* Edit modal styling */
+    .modal {
+      display: none;
+      /* Hidden by default */
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      width: 300px;
+      text-align: center;
+    }
+
+    .modal h4 {
+      margin: 0 0 10px;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .modal input[type="text"] {
+      width: 80%;
+      padding: 8px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .modal button {
+      margin: 0 5px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #modalOkBtn {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    #modalCancelBtn {
+      background-color: #ccc;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Page header -->
+  <h1>My To-Do List</h1>
+
+  <!-- Task input form -->
+  <div class="input-container">
+    <input type="text" id="taskInput" placeholder="Enter new task">
+    <button id="addTaskBtn">Add Task</button>
+  </div>
+
+  <!-- Container for task items -->
+  <ul id="taskList"></ul>
+
+  <!-- Modal dialog for editing tasks -->
+  <div id="editModal" class="modal">
+    <h4>Edit your task:</h4>
+    <input type="text" id="editTaskInput" placeholder="Edit task">
+    <br>
+    <button id="modalOkBtn">OK</button>
+    <button id="modalCancelBtn">Cancel</button>
+  </div>
+
+  <script>
+    // Get references to DOM elements
+    const taskInput = document.getElementById('taskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById('taskList');
+    const editModal = document.getElementById('editModal');
+    const editTaskInput = document.getElementById('editTaskInput');
+    const modalOkBtn = document.getElementById('modalOkBtn');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+
+    // Variable to track which task is currently being edited
+    let currentEditTask = null;
+
+    // Event listener for adding a new task
+    addTaskBtn.addEventListener('click', () => {
+      const taskText = taskInput.value.trim();
+      if (taskText) {
+        // Create a new task item with checkbox, text, and action buttons
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        li.innerHTML = `
+          <input type="checkbox">
+          <span>${taskText}</span>
+          <button class="edit-btn">Edit</button>
+          <button class="remove-btn">Remove</button>
+        `;
+        taskList.appendChild(li);
+        taskInput.value = ''; // Clear the input field
+      }
+    });
+
+    // Event delegation for task list actions (checkbox, edit, remove)
+    taskList.addEventListener('click', (e) => {
+      const taskItem = e.target.closest('.task-item');
+      if (!taskItem) return;
+
+      // Handle checkbox clicks (mark as completed)
+      if (e.target.tagName === 'INPUT' && e.target.type === 'checkbox') {
+        taskItem.classList.toggle('completed');
+      }
+      // Handle edit button clicks
+      else if (e.target.classList.contains('edit-btn')) {
+        currentEditTask = taskItem;
+        editTaskInput.value = taskItem.querySelector('span').textContent;
+        editModal.style.display = 'block';
+      }
+      // Handle remove button clicks
+      else if (e.target.classList.contains('remove-btn')) {
+        taskList.removeChild(taskItem);
+      }
+    });
+
+    // Event listener for confirming task edits
+    modalOkBtn.addEventListener('click', () => {
+      if (currentEditTask) {
+        const newText = editTaskInput.value.trim();
+        if (newText) {
+          currentEditTask.querySelector('span').textContent = newText;
+        }
+        editModal.style.display = 'none';
+        currentEditTask = null;
+      }
+    });
+
+    // Event listener for canceling task edits
+    modalCancelBtn.addEventListener('click', () => {
+      editModal.style.display = 'none';
+      currentEditTask = null;
+    });
+
+    // Close the modal when clicking outside of it
+    window.addEventListener('click', (e) => {
+      if (e.target === editModal) {
+        editModal.style.display = 'none';
+        currentEditTask = null;
+      }
+    });
+  </script>
+</body>
+
+</html>
