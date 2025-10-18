@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2ndRPS</title>
+    <link rel="stylesheet" href="copyrockpaper12.css">
+</head>
+
+
+<body>
+
+    <p> Rock Paper Scissors</p>
+    <div class="buttons">
+        
+        <button class="game rockbutton" >👊</button>
+
+        <button class="game paperbutton" onclick="playgame('🤚')">🤚</button>
+
+        <button class="game scissorsbutton" onclick="playgame('✌')">✌</button>
+    </div>
+
+    <p class="result"></p>
+
+    <p class="move">You:👊 Computer:🤚</p>
+
+    <p class="score"></p>
+
+    <button class="resetbutton" onclick="resetScore()"> Reset score </button>
+
+    <button class="autobutton" onclick="autoplay()"> Auto Play </button>
+
+
+    <script src="copyrockpaper12.js"> </script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+body{
+    margin: 0;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: antiquewhite;
+
+}
+
+
+
+.todo-container{
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-color: hsla(350, 100%, 88%, 0.911);
+}
+
+.inputname{
+    padding: 10px 12px;
+    margin-right: 10px;
+    
+}
+
+.todo-container {
+    text-align: center;        /* center text inside */
+   
+   border:1.5px solid;
+   padding: 50px 60px;
+    align-items: center;
+    border-radius: 20px;
+  }
+
+.inputdate{
+    padding: 10px 12px;
+    margin-right: 10px;
+    
+}
+
+.todo-inputs{
+    margin-bottom: 8px;
+    text-align: center;
+    align-items: center;
+    display:flex;
+    
+}
+
+.todocells{
+    margin-bottom:5px;
+    text-align: center;
+    align-items: center;
+    border:1px solid;
+    border-radius: 10px;
+    padding: 5px ;
+    box-sizing: border-box;
+    width: 96%; 
+    background-color: hsl(0, 57%, 66%);
+}
+
+.todo-grid, .todo-inputs{
+    display:grid;
+    grid-template-columns: 200px 150px 100px;
+    gap:10px;
+    align-items: center;
+}
+
+.addbutton {
+    padding: 10px 15px;
+    background-color: green;
+    color: whitesmoke;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.addbutton:hover{
+    background-color: rgb(19, 50, 19);
+    font-weight: bold;
+
+}
+.deletebutton{
+    background-color: hsl(120, 28%, 47%);
+    color:whitesmoke;
+    padding:10px 11px;
+    cursor: pointer;
+}
+.deletebutton:hover{
+    background-color: hsl(120, 61%, 47%);
+    
+}

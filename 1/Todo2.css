@@ -1,0 +1,57 @@
+.inputname {
+    padding: 10px 15px;
+    margin-right: 10px;
+}
+
+body {
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: flex-start;   /* top but centered */
+    min-height: 100vh;         /* full screen height */
+    margin: 0;
+  }
+  
+  .todo-container {
+    text-align: center;        /* center text inside */
+    margin-top: 200px;
+   border:1.5px solid;
+   padding: 10px 15px;
+    align-items: center;
+  }
+
+.inputdate {
+    padding: 10px 15px;
+}
+
+.todo-inputs {
+    margin-bottom: 15px;
+    text-align: center;
+    align-items: center;
+    display:flex;
+    
+    /* space between inputs and list */
+}
+.deletebutton{
+    background-color: hsl(120, 28%, 47%);
+    color:whitesmoke;
+    padding:10px 11px;
+}
+
+.todo-cell {
+    margin-bottom: 8px;
+}
+
+.todo-grid, .todo-inputs {
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+    gap: 10px;
+    align-items: center;
+    
+    justify-content: center; 
+}
+
+.addbutton {
+    padding: 10px 15px;
+    background-color: green;
+    color: whitesmoke;
+}

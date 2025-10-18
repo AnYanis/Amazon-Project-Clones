@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Projects</title>
+    <link rel="stylesheet" href="dom.css">
+</head>
+
+
+<body>
+
+    <p> Youtube Subscribe button</p>
+
+    <button onclick=" Subscribe() " , class="js-subscribe-button">Subscribe</button>
+
+
+    <p> Amazon Shipping Calculator</p>
+
+    <input class="input" placeholder="Cost of order" onkeydown="handlekeydown(event)">
+    <button onclick="CalculateTotal()" class="calbutton">Calculate</button>
+
+    <p class="totalcost"></p>
+
+    <script>
+
+        function handlekeydown(event) {
+
+            if (event.key === 'Enter') {
+                CalculateTotal();
+            }
+
+
+        }
+
+        function CalculateTotal() {
+            const inputElement = document.querySelector('.input')
+            let cost = Number(inputElement.value);
+            let message = "";
+
+            if (isNaN(cost) || cost <= 0) {
+                message = "Error: Cost cannot be less than $0";
+            } else if (cost < 40) {
+                cost = cost + 10;
+                message = `Your Total Cost: $${cost.toFixed(2)}`;
+            } else if (cost >= 40 && cost <= 41) {
+                // Handle the "between 40 and 41" case
+                cost = cost + 10;
+                message = `Your Total Cost: $${cost.toFixed(2)}`;
+            } else if(cost>41) { // cost > 41
+                cost = cost + (cost * 0.1 + 10);
+                message = `Your Total Cost: $${cost.toFixed(2)}`;
+            }
+
+
+            document.querySelector('.totalcost').innerHTML = message;
+        }
+
+        function Subscribe() {
+            const buttonElement = document.querySelector('.js-subscribe-button');
+
+            if (buttonElement.innerText === 'Subscribe') {
+                buttonElement.innerText = 'Subscribed';
+                buttonElement.classList.add('issubscribed')
+
+            } else {
+                buttonElement.innerText = 'Subscribe';
+                buttonElement.classList.remove('issubscribed');
+            }
+        }
+
+    </script>
+</body>
+
+</html>
