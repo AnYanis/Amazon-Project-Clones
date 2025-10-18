@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore Inventory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .book {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .book h3 {
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bookstore Inventory</h1>
+    <div id="bookList"></div>
+
+    <script>
+        // Fetch the JSON data
+        fetch('data/bookstore_inventory.json')
+            .then(response => response.json())
+            .then(data => {
+                const bookList = document.getElementById('bookList');
+                data.books.forEach(book => {
+                    const bookDiv = document.createElement('div');
+                    bookDiv.className = 'book';
+                    bookDiv.innerHTML = `
+                        <h3>${book.title}</h3>
+                        <p><strong>Author:</strong> ${book.author.firstName} ${book.author.lastName}</p>
+                        <p><strong>Publication Year:</strong> ${book.publicationYear}</p>
+                        <p><strong>Publisher:</strong> ${book.details.publisher}</p>
+                        <p><strong>Page Count:</strong> ${book.details.pageCount}</p>
+                        <p><strong>Available:</strong> ${book.available ? 'Yes' : 'No'}</p>
+                    `;
+                    bookList.appendChild(bookDiv);
+                });
+            })
+            .catch(error => {
+                console.error('Error loading inventory:', error);
+                document.getElementById('bookList').innerHTML = '<p>Error loading inventory data.</p>';
+            });
+    </script>
+</body>
+</html>

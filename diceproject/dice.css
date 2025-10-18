@@ -1,0 +1,160 @@
+body {
+    background-color: black;
+    height: 100vh;
+    margin: 0;
+    /* remove default body margin */
+    display: flex;
+    /* enable flexbox */
+    justify-content: center;
+    /* center horizontally */
+    align-items: center;
+    color:white;
+    background: radial-gradient(circle at 20% 20%, #111, #000);
+    background-size: 400% 400%;
+    animation: glowMove 20s ease infinite;
+
+}
+@keyframes glowMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+
+input{
+    padding:10px;
+    font-weight: bold;
+    font-size: 2rem;
+    text-align: center;
+    border-radius: 5px;
+}
+#dice-container {
+    position: relative;
+    font-family: Arial;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    border: 1.5px solid hsla(280, 100%, 50%, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 25px hsla(280, 100%, 50%, 0.3);
+    padding: 50px;
+    /*background-color: hsl(60, 56%, 91%);*/
+    background: radial-gradient(circle at center,
+        hsla(260, 40%, 15%, 0.8),  /* smoky violet, semi-transparent */
+        hsla(260, 30%, 10%, 0.6)   /* deep shadow fade */
+    );
+}
+.dice span {
+    color: hsl(0, 80%, 60%);
+    text-shadow: 0 0 6px hsl(0, 100%, 70%);
+}
+
+
+#dice-container::after,
+#dice-container::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle),
+            hsl(179, 100%, 48%),
+            /* deep violet */
+            hsl(136, 100%, 44%),
+            /* dark magenta */
+            hsl(301, 100%, 49%),
+            /* teal shadow */
+            hsl(0, 100%, 50%),
+            /* dim gold */
+            hsl(50, 100%, 49%)
+            /* loop back */
+        );
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 4px;
+    /* border thickness */
+    border-radius: 14px;
+    /* match container */
+    animation: spin 12s linear infinite, glowPulse 6s ease-in-out infinite;
+
+}
+
+#dice-container::before {
+    filter: blur(1rem);
+    opacity: 0.5;
+}
+
+@keyframes spin {
+    from {
+        --angle: 0deg;
+    }
+
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        filter: blur(7rem);
+    }
+
+    50% {
+        opacity: 0.6;
+        filter: blur(9rem);
+    }
+}
+
+/* Register the custom property */
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+button {
+    background-color: hsl(237, 63%, 46%); /* deep purple */
+    color: hsl(60, 100%, 90%);            /* pale gold text */
+    box-shadow: 0 0 15px hsla(280, 4%, 59%, 0.6),
+                0 0 30px hsl(190, 100%, 40%, 0.4);
+    border:white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px #d891d8, 0 0 20px #e68a39; }
+    50% { box-shadow: 0 0 20px #cbaecb, 0 0 40px #ad4bea; }
+  }
+button:hover {
+    background-color: hsl(280, 80%, 50%);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px hsl(320, 100%, 60%, 0.7),
+                0 0 40px hsl(190, 100%, 50%, 0.5);
+}
+
+.dice {
+    margin: 5px;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.6));
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .dice:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+  
+  /* "Summon" glow animation */
+  @keyframes summonGlow {
+    0% { transform: scale(0.5) rotate(-180deg); opacity: 0; filter: drop-shadow(0 0 20px cyan); }
+    100% { transform: scale(1) rotate(0); opacity: 1; filter: drop-shadow(0 0 8px cyan); }
+  }
+  
+  .summon {
+    animation: summonGlow 0.5s ease-out;
+  }
+  

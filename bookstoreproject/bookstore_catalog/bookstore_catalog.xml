@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="schemas/bookstore_catalog.xsd">
+    <book id="B001" available="true">
+        <title publicationYear="1925">The Great Gatsby</title>
+        <author>
+            <firstName>F. Scott</firstName>
+            <lastName>Fitzgerald</lastName>
+        </author>
+    </book>
+    <book id="B002" available="false">
+        <title publicationYear="1960">To Kill a Mockingbird</title>
+        <author>
+            <firstName>Harper</firstName>
+            <lastName>Lee</lastName>
+        </author>
+    </book>
+    <book id="B003" available="true">
+        <title publicationYear="1949">1984</title>
+        <author>
+            <firstName>George</firstName>
+            <lastName>Orwell</lastName>
+        </author>
+    </book>
+</catalog>
